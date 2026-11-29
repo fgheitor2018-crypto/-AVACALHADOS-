@@ -87,3 +87,6 @@ Rotas em `/admin` (só quem tem linha em `admin_roles`):
 ## Etapa 10: publicação
 - `DEPLOY.md`: passo a passo (Supabase, GitHub, Vercel, administrador, Mercado Pago teste e produção).
 - `0007_scheduled_jobs.sql` (já aplicada): rotina diária de inadimplência e expiração de Pix a cada 15 minutos.
+
+## Confirmação sem webhook (alternativa)
+`GET /api/pagamentos/[id]` consulta o Mercado Pago pelo servidor enquanto o Pix está pendente e confirma com as mesmas conferências do webhook (referência e valor). Assim o app funciona mesmo sem configurar o webhook; o webhook pode ser ligado depois como reforço.
