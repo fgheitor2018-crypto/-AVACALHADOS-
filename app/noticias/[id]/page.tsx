@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { createServerSupabase } from "@/lib/supabase/server";
-import { SiteHeader } from "@/components/SiteHeader";
 import { dateBR } from "@/lib/format";
 import { paragraphs } from "@/lib/club";
 
@@ -13,7 +12,6 @@ export default async function Noticia({ params }: { params: { id: string } }) {
     : { data: null };
   return (
     <>
-      <SiteHeader />
       <main className="mx-auto max-w-2xl px-5 py-8">
         {n ? (
           <article>

@@ -41,7 +41,7 @@ export default async function Painel() {
 
   return (
     <main className="mx-auto max-w-2xl px-5 py-8">
-      <h1 id="carteirinha" className="mb-5 scroll-mt-4 font-display text-4xl font-extrabold">Minha carteirinha</h1>
+      <h1 id="carteirinha" className="mb-5 scroll-mt-20 font-display text-4xl font-extrabold">Minha carteirinha</h1>
       <MemberCard name={profile.full_name} number={member.member_number} joinedAt={member.joined_at}
         status={member.status} photoUrl={photoUrl} qrDataUrl={qrDataUrl} />
       <AvatarUpload userId={user.id} hasPhoto={!!photoUrl} />
@@ -54,7 +54,7 @@ export default async function Painel() {
         <div className="mt-6"><PayMonthly amountCents={plans[0].amount_cents} /></div>
       )}
       {paidThisMonth && <p className="mt-6 rounded-xl bg-emerald-600 p-4 font-semibold">Mensalidade deste mês paga.</p>}
-      <section id="historico" className="mt-8 scroll-mt-4" aria-labelledby="hist">
+      <section id="historico" className="mt-8 scroll-mt-20" aria-labelledby="hist">
         <h2 id="hist" className="font-display text-2xl font-bold">Histórico de pagamentos</h2>
         {payments?.length ? (
           <ul className="mt-3 divide-y divide-white/10 rounded-xl bg-navy-800 ring-1 ring-white/10">
@@ -72,7 +72,7 @@ export default async function Painel() {
         )}
       </section>
       <ClubFeed />
-      <div id="perfil" className="mt-8 flex scroll-mt-4 flex-wrap gap-3">
+      <div id="perfil" className="mt-8 flex scroll-mt-20 flex-wrap gap-3">
         {isAdmin && (
           <Link href="/admin" className="rounded-lg bg-white px-5 py-2 font-display text-lg font-bold text-navy-900">Painel da diretoria</Link>
         )}

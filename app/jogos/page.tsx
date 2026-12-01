@@ -1,5 +1,4 @@
 import { createServerSupabase } from "@/lib/supabase/server";
-import { SiteHeader } from "@/components/SiteHeader";
 import { MatchList } from "@/components/MatchList";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +13,6 @@ export default async function Jogos() {
   ]);
   return (
     <>
-      <SiteHeader />
       <main className="mx-auto max-w-2xl px-5 py-8">
         <h1 className="font-display text-4xl font-extrabold">Calendário de jogos</h1>
         <h2 className="mb-3 mt-6 font-display text-2xl font-bold">Próximos jogos</h2>

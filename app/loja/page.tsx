@@ -1,5 +1,4 @@
 import { createServerSupabase } from "@/lib/supabase/server";
-import { SiteHeader } from "@/components/SiteHeader";
 import { IconBag } from "@/components/Icons";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +9,6 @@ export default async function Loja() {
   const wa = data?.value;
   return (
     <>
-      <SiteHeader />
       <main className="mx-auto max-w-md px-5 py-12 text-center">
         <IconBag className="mx-auto h-16 w-16 text-gold-400" />
         <h1 className="mt-4 font-display text-4xl font-extrabold">Loja Oficial</h1>

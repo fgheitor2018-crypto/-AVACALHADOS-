@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { createServerSupabase } from "@/lib/supabase/server";
-import { SiteHeader } from "@/components/SiteHeader";
 import { dateBR } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +9,6 @@ export default async function Noticias() {
   const { data } = await createServerSupabase().from("news").select("id,title,image_url,created_at").eq("published", true).order("created_at", { ascending: false }).limit(50);
   return (
     <>
-      <SiteHeader />
       <main className="mx-auto max-w-2xl px-5 py-8">
         <h1 className="font-display text-4xl font-extrabold">Notícias do clube</h1>
         {data?.length ? (
