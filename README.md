@@ -90,3 +90,9 @@ Rotas em `/admin` (só quem tem linha em `admin_roles`):
 
 ## Confirmação sem webhook (alternativa)
 `GET /api/pagamentos/[id]` consulta o Mercado Pago pelo servidor enquanto o Pix está pendente e confirma com as mesmas conferências do webhook (referência e valor). Assim o app funciona mesmo sem configurar o webhook; o webhook pode ser ligado depois como reforço.
+
+## Abacate Pay (provedor alternativo de Pix)
+- Defina `PAYMENT_PROVIDER=abacatepay` e `ABACATEPAY_API_KEY` (chave de modo desenvolvimento = testes; chave de produção = dinheiro real).
+- O app cria o QR (`POST /v1/pixQrCode/create`) e o servidor consulta o status (`GET /v1/pixQrCode/check`) enquanto o sócio espera. Não depende de webhook.
+- O valor é conferido na criação da cobrança (a resposta deve trazer o mesmo valor do plano) e o pagamento só é confirmado pelo servidor, via `confirm_payment()`.
+- Migração `0008_payment_provider.sql` (já aplicada no projeto Socio).
