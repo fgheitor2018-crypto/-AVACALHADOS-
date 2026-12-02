@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getRole, MANAGERS } from "@/lib/admin";
+import { parseBRL } from "@/lib/money";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const go = (path: string, k: "ok" | "erro", t: string): never => redirect(`${path}?${k}=${encodeURIComponent(t)}`);
@@ -142,4 +143,34 @@ export async function saveSettings(f: FormData) {
   if (error) go(P, "erro", "Não foi possível salvar.");
   await audit(me.userId, "settings_updated", "app_settings", "-");
   revalidatePath("/"); go(P, "ok", "Informações salvas.");
+}
+
+// ---------- Loja ----------
+export async function saveProduct(f: FormData) {
+  const P = "/admin/produtos"; const me = await authorize(P);
+  const id = idOf(f); const name = text(f, "name", 100);
+  if (!name) go(P, "erro", "Informe o nome do produto.");
+  const price = parseBRL(text(f, "price", 20));
+  if (price === null) go(P, "erro", "Informe um preço válido, como 80,00.");
+  const mpRaw = text(f, "member_price", 20);
+  const memberPrice = mpRaw ? parseBRL(mpRaw) : null;
+  if (mpRaw && memberPrice === null) go(P, "erro", "O preço de sócio é inválido.");
+  if (memberPrice !== null && memberPrice > price!) go(P, "erro", "O preço de sócio não pode ser maior que o preço normal.");
+  const image = await safeUpload(f, "products", P);
+  const row: Record<string, unknown> = {
+    name, description: text(f, "description", 1000) || null, sizes: text(f, "sizes", 60) || null,
+    price_cents: price, member_price_cents: memberPrice, active: f.get("active") === "on",
+    position: Number(f.get("position")) || 0, ...(image && { image_url: image }),
+  };
+  const db = createServiceClient();
+  const r = id ? await db.from("products").update(row).eq("id", id).select("id").single() : await db.from("products").insert(row).select("id").single();
+  if (r.error) go(P, "erro", "Não foi possível salvar o produto.");
+  await audit(me.userId, id ? "product_updated" : "product_created", "products", r.data!.id);
+  revalidatePath("/loja"); revalidatePath(P);
+  go(P, "ok", "Produto salvo.");
+}
+export async function deleteProduct(f: FormData) {
+  const P = "/admin/produtos"; const me = await authorize(P); const id = idOf(f);
+  if (id) { await createServiceClient().from("products").delete().eq("id", id); await audit(me.userId, "product_deleted", "products", id); }
+  revalidatePath("/loja"); go(P, "ok", "Produto excluído.");
 }

@@ -4,9 +4,9 @@ export function Text({ id, label, defaultValue, required = true, type = "text", 
   return (<div><label htmlFor={id} className="mb-1 block text-sm font-semibold">{label}</label>
     <input id={id} name={id} type={type} defaultValue={defaultValue ?? ""} required={required} className={inputCls} {...rest} /></div>);
 }
-export function Area({ id, name, label, defaultValue, rows = 6 }: { id: string; name?: string; label: string; defaultValue?: string; rows?: number }) {
+export function Area({ id, name, label, defaultValue, rows = 6, required = true }: { id: string; name?: string; label: string; defaultValue?: string; rows?: number; required?: boolean }) {
   return (<div><label htmlFor={id} className="mb-1 block text-sm font-semibold">{label}</label>
-    <textarea id={id} name={name ?? id} rows={rows} defaultValue={defaultValue ?? ""} required className={inputCls} /></div>);
+    <textarea id={id} name={name ?? id} rows={rows} defaultValue={defaultValue ?? ""} required={required} className={inputCls} /></div>);
 }
 export function Check({ id, label, defaultChecked }: { id: string; label: string; defaultChecked?: boolean }) {
   return (<label className="flex items-center gap-2 text-sm"><input type="checkbox" name={id} defaultChecked={defaultChecked} />{label}</label>);

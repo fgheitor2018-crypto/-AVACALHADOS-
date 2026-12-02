@@ -8,6 +8,7 @@ export function AdminNav({ role }: { role: AdminRole }) {
     { href: "/admin/financeiro", label: "Financeiro", roles: ["superadmin", "admin", "financeiro"] },
     { href: "/admin/noticias", label: "Notícias", roles: ["superadmin", "admin"] },
     { href: "/admin/jogos", label: "Jogos", roles: ["superadmin", "admin"] },
+    { href: "/admin/produtos", label: "Loja", roles: ["superadmin", "admin"] },
     { href: "/admin/comunicados", label: "Comunicados", roles: ["superadmin", "admin"] },
     { href: "/admin/banners", label: "Banners", roles: ["superadmin", "admin"] },
     { href: "/admin/ajustes", label: "Ajustes", roles: ["superadmin", "admin"] },
